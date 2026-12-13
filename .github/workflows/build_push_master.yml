@@ -62,7 +62,7 @@ jobs:
       - name: Checkout preview branch
         uses: actions/checkout@v4
         with:
-          repository: "Suwayomi/Suwayomi-WebUI"
+          repository: "txolve/Suwayomi-WebUI"
           ref: main
           path: preview
           token: ${{ secrets.GITHUB_TOKEN }}
