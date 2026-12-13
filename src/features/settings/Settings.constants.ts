@@ -125,6 +125,11 @@ const AUTH_MODES_TO_TRANSLATION: { [mode in AuthMode]: SelectSettingValueDisplay
         text: msg`UI Login`,
         description: msg`The login will be handled by the client.`,
     },
+    [AuthMode.Oidc]: {
+        text: msg`OIDC SSO`,
+        description: msg`Login is delegated to an external OpenID Connect provider.`,
+        disclaimer: msg`Configuration is done via server configuration variables (oidcIssuer, oidcClientId, ...) or the server config file.`,
+    },
 };
 export const AUTH_MODES_SELECT_VALUES: SelectSettingValue<AuthMode>[] = AUTH_MODES.map((mode) => [
     mode,
