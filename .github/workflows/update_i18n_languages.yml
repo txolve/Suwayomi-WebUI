@@ -1,9 +1,6 @@
 name: update_i18n_languages.yml
 
 on:
-  push:
-    branches:
-      - master
   workflow_dispatch:
 
 jobs:
