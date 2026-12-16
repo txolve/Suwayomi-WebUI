@@ -73,6 +73,13 @@ export abstract class BaseClient<Client, ClientConfig, Fetcher> {
         }
 
         if (!refreshToken) {
+            // OIDC mode: the tokens live in server-set cookies the client cannot refresh itself.
+            // Instead, redirect through the server's OIDC login endpoint - with a live IdP session
+            // this re-mints the cookies without user interaction and returns to the current route.
+            if (AuthManager.isOidcAuthMode()) {
+                throw AuthManager.redirectToOidcLogin();
+            }
+
             throw new Error('No refresh token found');
         }
 

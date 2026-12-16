@@ -15,6 +15,7 @@ export type Scalars = {
 
 export type AboutServerPayload = {
     __typename?: 'AboutServerPayload';
+    authMode: Scalars['String']['output'];
     buildTime: Scalars['LongString']['output'];
     buildType: Scalars['String']['output'];
     discord: Scalars['String']['output'];
@@ -3849,6 +3850,7 @@ export enum WebUiChannel {
 
 export enum WebUiFlavor {
     Custom = 'CUSTOM',
+    Txolve = 'TXOLVE',
     Vui = 'VUI',
     Webui = 'WEBUI',
 }

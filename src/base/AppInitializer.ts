@@ -64,6 +64,10 @@ export class AppInitializer {
 
                 assertIsDefined(response?.data);
 
+                // learn the server's auth mode (e.g. OIDC) so the token-refresh
+                // chokepoint knows whether to re-auth via the OIDC login endpoint
+                AuthManager.setAuthMode(response.data.aboutServer.authMode ?? null);
+
                 AuthManager.setAuthRequired(false);
                 AuthManager.setAuthInitialized(true);
                 requestManager.processQueues();

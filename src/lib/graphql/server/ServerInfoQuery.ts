@@ -13,6 +13,7 @@ export const GET_ABOUT = gql`
     ${ABOUT_WEBUI}
     query GET_ABOUT {
         aboutServer {
+            authMode
             buildTime
             buildType
             discord

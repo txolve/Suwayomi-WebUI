@@ -3042,6 +3042,7 @@ export type GetAboutQuery = {
     __typename: 'Query';
     aboutServer: {
         __typename: 'AboutServerPayload';
+        authMode: string;
         buildTime: string;
         buildType: string;
         discord: string;

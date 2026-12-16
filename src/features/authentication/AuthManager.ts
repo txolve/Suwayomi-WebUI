@@ -8,6 +8,7 @@
 
 import { useMemo, useSyncExternalStore } from 'react';
 import { AppStorage } from '@/lib/storage/AppStorage.ts';
+import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { assertIsDefined } from '@/base/Asserts.ts';
 import type { DecodedJwt, TokenPayload } from '@/features/authentication/Auth.types.ts';
 import { epochToDate } from '@/base/utils/DateHelper.ts';
@@ -28,6 +29,12 @@ export class AuthManager {
     private static authRequired: boolean | null = null;
 
     private static refreshingToken: boolean = false;
+
+    /** The server's auth mode (e.g. "OIDC", "UI_LOGIN"), learned from the public aboutServer query at init. */
+    private static authMode: string | null = null;
+
+    /** Marks that the current location already went through an OIDC re-auth attempt. */
+    private static readonly REAUTH_MARKER = 'reauth';
 
     private static subscribe(callback: () => void): () => void {
         const key = getUniqueId();
@@ -205,5 +212,48 @@ export class AuthManager {
         const isLoginRequired = AuthManager.isAuthRequired() === true && AuthManager.getAccessToken() === null;
 
         return !AuthManager.isAuthInitialized() || AuthManager.isRefreshingToken() || isLoginRequired;
+    }
+
+    /**
+     * Sets the server's auth mode (from the public aboutServer query).
+     * Used to decide whether an expired session should trigger an OIDC re-auth redirect.
+     */
+    static setAuthMode(authMode: string | null): void {
+        AuthManager.authMode = authMode;
+    }
+
+    static getAuthMode(): string | null {
+        return AuthManager.authMode;
+    }
+
+    static isOidcAuthMode(): boolean {
+        return AuthManager.authMode === 'OIDC';
+    }
+
+    /**
+     * Redirects the browser to the server's OIDC login endpoint to silently re-authenticate
+     * (the IdP session is typically still alive, making this invisible to the user).
+     * The current route is preserved via the redirect param so the user returns where they were.
+     *
+     * Loop protection: if this location already carries the reauth marker, we've already tried
+     * once - bail out by throwing so callers surface the auth error instead of redirecting again.
+     */
+    static redirectToOidcLogin(): never {
+        const currentUrl = new URL(window.location.href);
+        if (currentUrl.searchParams.has(AuthManager.REAUTH_MARKER)) {
+            throw new Error('OIDC re-authentication failed');
+        }
+
+        // remember the route without the marker as the post-login landing spot
+        const targetRoute = `${window.location.pathname}${window.location.search}`;
+        const loginUrl = requestManager.getValidUrlFor(`oidc/login?redirect=${encodeURIComponent(targetRoute)}`);
+
+        // mark this location so a failing round trip doesn't send us straight back
+        window.history.replaceState(null, '', `${targetRoute}${targetRoute.includes('?') ? '&' : '?'}${AuthManager.REAUTH_MARKER}=1`);
+
+        window.location.assign(loginUrl);
+        // never resolves - the browser navigates away
+        // eslint-disable-next-line no-throw-literal
+        throw new Error('Redirecting to OIDC login');
     }
 }

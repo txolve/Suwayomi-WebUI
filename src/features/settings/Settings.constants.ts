@@ -152,6 +152,10 @@ const WEB_UI_FLAVOR_TO_TRANSLATION: { [flavor in WebUiFlavor]: SelectSettingValu
         text: msg`Custom`,
         description: msg`Use a custom WebUI.\nTo use a custom WebUI replace the content of the "webUI" directory in the root directory on the server with the files of the custom WebUI`,
     },
+    [WebUiFlavor.Txolve]: {
+        text: msg`Txolve`,
+        description: msg`A personalized fork of the WebUI with custom features (OIDC SSO support)`,
+    },
 };
 export const WEB_UI_FLAVOR_SELECT_VALUES: SelectSettingValue<WebUiFlavor>[] = WEB_UI_FLAVORS.map((flavor) => [
     flavor,
