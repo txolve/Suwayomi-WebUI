@@ -36,6 +36,8 @@ import type {
     ClearDownloaderMutationVariables,
     ClearServerCacheMutation,
     ClearServerCacheMutationVariables,
+    CreateAppPasswordMutation,
+    CreateAppPasswordMutationVariables,
     CreateBackupMutation,
     CreateBackupMutationVariables,
     CreateCategoryMutation,
@@ -80,6 +82,8 @@ import type {
     GetExtensionStoreQueryVariables,
     GetExtensionStoresQuery,
     GetExtensionStoresQueryVariables,
+    GetAppPasswordsQuery,
+    GetAppPasswordsQueryVariables,
     GetGlobalMetadatasQuery,
     GetGlobalMetadatasQueryVariables,
     GetKoSyncStatusQuery,
@@ -126,6 +130,8 @@ import type {
     ReorderChapterDownloadMutationVariables,
     ReorderChapterDownloadsMutation,
     ReorderChapterDownloadsMutationVariables,
+    RevokeAppPasswordMutation,
+    RevokeAppPasswordMutationVariables,
     ResetWebuiUpdateStatusMutation,
     ResetWebuiUpdateStatusMutationVariables,
     RestoreBackupMutation,
@@ -349,6 +355,7 @@ import type { MetadataMigrationSettings } from '@/features/migration/Migration.t
 import type { MangaIdInfo } from '@/features/manga/Manga.types.ts';
 import { updateMetadataList } from '@/features/metadata/services/MetadataApolloCacheHandler.ts';
 import { USER_LOGIN, REFRESH_ACCESS_TOKEN, UPDATE_USER_SETTINGS } from '@/lib/graphql/user/UserMutation.ts';
+import { GET_APP_PASSWORDS, CREATE_APP_PASSWORD, REVOKE_APP_PASSWORD } from '@/lib/graphql/user/AppPassword.ts';
 import { AuthManager } from '@/features/authentication/AuthManager.ts';
 import { useLocalStorage } from '@/base/hooks/useStorage.tsx';
 import { KO_SYNC_LOGIN, KO_SYNC_LOGOUT } from '@/lib/graphql/koreader/KoreaderSyncMutation.ts';
@@ -4173,6 +4180,25 @@ export class RequestManager {
         options?: MutationOptions<WebviewClearCacheCookiesMutation, WebviewClearCacheCookiesMutationVariables>,
     ): AbortableApolloUseMutationResponse<WebviewClearCacheCookiesMutation, WebuiUpdateSubscriptionVariables> {
         return this.doRequest(GQLMethod.USE_MUTATION, WEBVIEW_CLEAR_CACHE_COOKIES, {}, options);
+    }
+
+    public useGetAppPasswords(
+        includeRevoked: boolean,
+        options?: QueryHookOptions<GetAppPasswordsQuery, GetAppPasswordsQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetAppPasswordsQuery, GetAppPasswordsQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_APP_PASSWORDS, { includeRevoked }, options);
+    }
+
+    public useCreateAppPassword(
+        options?: MutationHookOptions<CreateAppPasswordMutation, CreateAppPasswordMutationVariables>,
+    ): AbortableApolloUseMutationResponse<CreateAppPasswordMutation, CreateAppPasswordMutationVariables> {
+        return this.doRequest(GQLMethod.USE_MUTATION, CREATE_APP_PASSWORD, undefined, options);
+    }
+
+    public useRevokeAppPassword(
+        options?: MutationHookOptions<RevokeAppPasswordMutation, RevokeAppPasswordMutationVariables>,
+    ): AbortableApolloUseMutationResponse<RevokeAppPasswordMutation, RevokeAppPasswordMutationVariables> {
+        return this.doRequest(GQLMethod.USE_MUTATION, REVOKE_APP_PASSWORD, undefined, options);
     }
 }
 

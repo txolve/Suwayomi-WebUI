@@ -16,6 +16,7 @@ import ListItemText from '@mui/material/ListItemText';
 import CollectionsOutlinedBookmarkIcon from '@mui/icons-material/CollectionsBookmarkOutlined';
 import GetAppOutlinedIcon from '@mui/icons-material/GetAppOutlined';
 import DnsIcon from '@mui/icons-material/Dns';
+import VpnKeyIcon from '@mui/icons-material/VpnKey';
 import WebIcon from '@mui/icons-material/Web';
 import ExploreOutlinedIcon from '@mui/icons-material/ExploreOutlined';
 import DevicesIcon from '@mui/icons-material/Devices';
@@ -45,6 +46,7 @@ const SETTING_MENU_ITEMS = [
     { to: AppRoutes.settings.children.browse.path, icon: <ExploreOutlinedIcon />, label: msg`Browse` },
     { to: AppRoutes.settings.children.history.path, icon: <HistoryIcon />, label: msg`History` },
     { to: AppRoutes.settings.children.device.path, icon: <DevicesIcon />, label: msg`Device` },
+    { to: AppRoutes.settings.children.appPasswords.path, icon: <VpnKeyIcon />, label: msg`App passwords` },
     { to: AppRoutes.settings.children.webui.path, icon: <WebIcon />, label: msg`WebUI` },
     { to: AppRoutes.settings.children.server.path, icon: <DnsIcon />, label: msg`Server` },
 ];

@@ -2,5 +2,9 @@
     {
         "uiVersion": "PREVIEW",
         "serverVersion": "r2531"
+    },
+    {
+        "uiVersion": "STABLE",
+        "serverVersion": "1.0.0"
     }
 ]

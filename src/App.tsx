@@ -80,6 +80,7 @@ const { ImageProcessingSetting } = loadable(
     lazyLoadFallback,
 );
 const { ServerSettings } = loadable(() => import('@/features/settings/screens/ServerSettings.tsx'), lazyLoadFallback);
+const { AppPasswords } = loadable(() => import('@/features/settings/screens/AppPasswords.tsx'), lazyLoadFallback);
 const { BrowseSettings } = loadable(() => import('@/features/browse/screens/BrowseSettings.tsx'), lazyLoadFallback);
 const { WebUISettings } = loadable(() => import('@/features/settings/screens/WebUISettings.tsx'), lazyLoadFallback);
 const { Migration } = loadable(() => import('@/features/migration/screens/Migration.tsx'), lazyLoadFallback);
@@ -243,6 +244,10 @@ const MainApp = () => {
                         <Route path={AppRoutes.settings.match} element={<Settings />}>
                             <Route index element={<SettingsIndex />} />
                             <Route path={AppRoutes.settings.children.categories.match} element={<CategorySettings />} />
+                            <Route
+                                path={AppRoutes.settings.children.appPasswords.match}
+                                element={<AppPasswords />}
+                            />
                             <Route path={AppRoutes.settings.children.reader.match} element={<GlobalReaderSettings />} />
                             <Route path={AppRoutes.settings.children.library.match}>
                                 <Route index element={<LibrarySettings />} />

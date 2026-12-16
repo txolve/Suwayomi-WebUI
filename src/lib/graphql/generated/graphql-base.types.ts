@@ -13,6 +13,38 @@ export type Scalars = {
     Upload: { input: unknown; output: unknown };
 };
 
+export type AppPasswordType = {
+    __typename?: 'AppPasswordType';
+    id: Scalars['Int']['output'];
+    name: Scalars['String']['output'];
+    createdAt: Scalars['LongString']['output'];
+    lastUsedAt?: Maybe<Scalars['LongString']['output']>;
+    revoked: Scalars['Boolean']['output'];
+};
+
+export type CreateAppPasswordInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    name: Scalars['String']['input'];
+};
+
+export type CreateAppPasswordPayload = {
+    __typename?: 'CreateAppPasswordPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    appPassword: AppPasswordType;
+    token: Scalars['String']['output'];
+};
+
+export type RevokeAppPasswordInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    id: Scalars['Int']['input'];
+};
+
+export type RevokeAppPasswordPayload = {
+    __typename?: 'RevokeAppPasswordPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    appPasswords: Array<AppPasswordType>;
+};
+
 export type AboutServerPayload = {
     __typename?: 'AboutServerPayload';
     authMode: Scalars['String']['output'];

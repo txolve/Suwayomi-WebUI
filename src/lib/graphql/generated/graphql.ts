@@ -5230,3 +5230,60 @@ export type WebviewClearCacheCookiesMutation = {
     __typename: 'Mutation';
     clearCookiesAndCache: { __typename: 'ClearCookiesAndCachePayload'; clientMutationId: string | null };
 };
+
+export type GetAppPasswordsQueryVariables = Exact<{
+    includeRevoked?: boolean | null | undefined;
+}>;
+
+export type GetAppPasswordsQuery = {
+    __typename: 'Query';
+    appPasswords: Array<{
+        __typename: 'AppPasswordType';
+        id: number;
+        name: string;
+        createdAt: string;
+        lastUsedAt: string | null;
+        revoked: boolean;
+    }>;
+};
+
+export type CreateAppPasswordMutationVariables = Exact<{
+    input: Types.CreateAppPasswordInput;
+}>;
+
+export type CreateAppPasswordMutation = {
+    __typename: 'Mutation';
+    createAppPassword: {
+        __typename: 'CreateAppPasswordPayload';
+        clientMutationId: string | null;
+        appPassword: {
+            __typename: 'AppPasswordType';
+            id: number;
+            name: string;
+            createdAt: string;
+            lastUsedAt: string | null;
+            revoked: boolean;
+        };
+        token: string;
+    };
+};
+
+export type RevokeAppPasswordMutationVariables = Exact<{
+    input: Types.RevokeAppPasswordInput;
+}>;
+
+export type RevokeAppPasswordMutation = {
+    __typename: 'Mutation';
+    revokeAppPassword: {
+        __typename: 'RevokeAppPasswordPayload';
+        clientMutationId: string | null;
+        appPasswords: Array<{
+            __typename: 'AppPasswordType';
+            id: number;
+            name: string;
+            createdAt: string;
+            lastUsedAt: string | null;
+            revoked: boolean;
+        }>;
+    };
+};

@@ -54,6 +54,10 @@ export const AppRoutes = {
                 match: 'categories',
                 path: '/settings/categories',
             },
+            appPasswords: {
+                match: 'app-passwords',
+                path: '/settings/app-passwords',
+            },
             reader: {
                 match: 'reader',
                 path: '/settings/reader',
