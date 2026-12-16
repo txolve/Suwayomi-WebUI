@@ -368,6 +368,10 @@ msgid "A migration is already in progress"
 msgstr "A migration is already in progress"
 
 #: src/features/settings/Settings.constants.ts
+msgid "A personalized fork of the WebUI with custom features (OIDC SSO support)"
+msgstr "A personalized fork of the WebUI with custom features (OIDC SSO support)"
+
+#: src/features/settings/Settings.constants.ts
 msgid "A preview focused web frontend built with svelte"
 msgstr "A preview focused web frontend built with svelte"
 
@@ -492,6 +496,19 @@ msgstr "An entry can not be in the Default category and other categories at the 
 msgid "and"
 msgstr "and"
 
+#: src/features/settings/screens/AppPasswords.tsx
+msgid "App password created"
+msgstr "App password created"
+
+#: src/features/settings/screens/AppPasswords.tsx
+#: src/features/settings/screens/Settings.tsx
+msgid "App passwords"
+msgstr "App passwords"
+
+#: src/features/settings/screens/AppPasswords.tsx
+msgid "App passwords let reader apps (Mihon, KOReader, …) log in to your account. They have the same permissions as your account."
+msgstr "App passwords let reader apps (Mihon, KOReader, …) log in to your account. They have the same permissions as your account."
+
 #: src/features/settings/screens/Appearance.tsx
 #: src/features/settings/screens/Settings.tsx
 msgid "Appearance"
@@ -510,6 +527,7 @@ msgstr "Are you sure you want to abort the migration?"
 #: src/features/extension/store/screens/ExtensionStores.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 #: src/features/manga/services/Mangas.ts
+#: src/features/settings/screens/AppPasswords.tsx
 #: src/features/source/browse/components/SourceOptions.tsx
 msgid "Are you sure?"
 msgstr "Are you sure?"
@@ -795,6 +813,7 @@ msgstr "Can't migrate an entry to itself"
 #: src/features/migration/components/MigrationOptionsDialog.tsx
 #: src/features/reader/hotkeys/settings/components/RecordHotkey.tsx
 #: src/features/settings/components/globalUpdate/GlobalUpdateSettingsEntries.tsx
+#: src/features/settings/screens/AppPasswords.tsx
 #: src/features/source/browse/components/SourceOptions.tsx
 #: src/features/source/components/SourceLanguageSelect.tsx
 #: src/features/source/configuration/components/EditTextPreference.tsx
@@ -1016,6 +1035,10 @@ msgstr "Completed"
 msgid "Compression level"
 msgstr "Compression level"
 
+#: src/features/settings/Settings.constants.ts
+msgid "Configuration is done via server configuration variables (oidcIssuer, oidcClientId, ...) or the server config file."
+msgstr "Configuration is done via server configuration variables (oidcIssuer, oidcClientId, ...) or the server config file."
+
 #: src/features/settings/components/images/Processing.tsx
 msgid "Connect timeout"
 msgstr "Connect timeout"
@@ -1070,6 +1093,7 @@ msgstr "Controls the MimeType that Suwayomi sends in OPDS entries for CBZ archiv
 msgid "Convert images to different formats"
 msgstr "Convert images to different formats"
 
+#: src/features/settings/screens/AppPasswords.tsx
 #: src/lib/HelperFunctions.ts
 msgid "Copied to clipboard"
 msgstr "Copied to clipboard"
@@ -1119,6 +1143,10 @@ msgstr "Could not clear WebView cookies and cache"
 #: src/lib/HelperFunctions.ts
 msgid "Could not copy to clipboard"
 msgstr "Could not copy to clipboard"
+
+#: src/features/settings/screens/AppPasswords.tsx
+msgid "Could not create app password"
+msgstr "Could not create app password"
 
 #: src/features/backup/screens/Backup.tsx
 msgid "Could not create backup"
@@ -1241,6 +1269,10 @@ msgstr "Could not retry failed download."
 msgid "Could not retry failed downloads"
 msgstr "Could not retry failed downloads"
 
+#: src/features/settings/screens/AppPasswords.tsx
+msgid "Could not revoke app password"
+msgstr "Could not revoke app password"
+
 #: src/features/settings/screens/Appearance.tsx
 msgid "Could not save changes"
 msgstr "Could not save changes"
@@ -1296,17 +1328,30 @@ msgstr "Could not validate backup"
 #: src/features/category/components/CategorySelect.tsx
 #: src/features/device/screens/DeviceSetting.tsx
 #: src/features/reader/hotkeys/settings/components/RecordHotkey.tsx
+#: src/features/settings/screens/AppPasswords.tsx
 msgid "Create"
 msgstr "Create"
+
+#: src/features/settings/screens/AppPasswords.tsx
+msgid "Create app password"
+msgstr "Create app password"
 
 #: src/features/backup/screens/Backup.tsx
 msgid "Create backup"
 msgstr "Create backup"
 
+#: src/features/settings/screens/AppPasswords.tsx
+msgid "Create one to connect a reader app"
+msgstr "Create one to connect a reader app"
+
 #: src/features/theme/components/CreateThemeButton.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Create theme"
 msgstr "Create theme"
+
+#: src/features/settings/screens/AppPasswords.tsx
+msgid "Created"
+msgstr "Created"
 
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Created theme"
@@ -1572,6 +1617,7 @@ msgid "Don't show this dialog again"
 msgstr "Don't show this dialog again"
 
 #: src/features/migration/screens/MigrationExecute.tsx
+#: src/features/settings/screens/AppPasswords.tsx
 msgid "Done"
 msgstr "Done"
 
@@ -1720,6 +1766,10 @@ msgstr "Enabled languages"
 #: src/features/source/components/SourceLanguageSelect.tsx
 msgid "Enabled languages and sources"
 msgstr "Enabled languages and sources"
+
+#: src/features/settings/screens/AppPasswords.tsx
+msgid "Enter it in your reader app as the password (the username field can be anything, e.g. \"{name}\")"
+msgstr "Enter it in your reader app as the password (the username field can be anything, e.g. \"{name}\")"
 
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Entries in excluded categories will not be downloaded even if they are also in included categories"
@@ -2003,6 +2053,10 @@ msgstr "GitHub Server"
 #: src/features/settings/screens/About.tsx
 msgid "GitHub WebUI"
 msgstr "GitHub WebUI"
+
+#: src/features/settings/screens/AppPasswords.tsx
+msgid "Give the credential a recognizable name, e.g. \"Mihon on Pixel\""
+msgstr "Give the credential a recognizable name, e.g. \"Mihon on Pixel\""
 
 #: src/features/browse/sources/Sources.tsx
 #: src/features/global-search/screens/SearchAll.tsx
@@ -2351,6 +2405,7 @@ msgstr "Last update: {date}"
 
 #: src/base/utils/Languages.ts
 #: src/features/extension/Extensions.constants.ts
+#: src/features/settings/screens/AppPasswords.tsx
 msgid "Last used"
 msgstr "Last used"
 
@@ -2503,6 +2558,10 @@ msgstr "Logged in"
 #: src/features/tracker/screens/TrackerOAuthLogin.tsx
 msgid "Logging in to {trackerName}…"
 msgstr "Logging in to {trackerName}…"
+
+#: src/features/settings/Settings.constants.ts
+msgid "Login is delegated to an external OpenID Connect provider."
+msgstr "Login is delegated to an external OpenID Connect provider."
 
 #. Used to detect the type of an entry by using it to check if the genre/tags of an entry includes this string. This is NOT shown to any user. Do NOT include any unnecessary text or characters, this will break the type detection (e.g. "MangaInMyLanguage (Manga)")
 #. js-lingui-explicit-id
@@ -2745,6 +2804,7 @@ msgid "Multiply"
 msgstr "Multiply"
 
 #: src/features/settings/components/images/KeyValueItem.tsx
+#: src/features/settings/screens/AppPasswords.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Name"
 msgstr "Name"
@@ -2775,6 +2835,10 @@ msgstr "Next page"
 #: src/features/reader/viewer/components/ReaderTransitionPage.tsx
 msgid "Next:"
 msgstr "Next:"
+
+#: src/features/settings/screens/AppPasswords.tsx
+msgid "No app passwords yet"
+msgstr "No app passwords yet"
 
 #: src/features/chapter/components/ChapterList.tsx
 msgid "No chapters found"
@@ -2884,6 +2948,10 @@ msgstr "OEL"
 #: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
 msgid "Offset double spreads"
 msgstr "Offset double spreads"
+
+#: src/features/settings/Settings.constants.ts
+msgid "OIDC SSO"
+msgstr "OIDC SSO"
 
 #: src/base/components/inputs/LanguageSelect.tsx
 #: src/base/components/modals/ConfirmDialog.tsx
@@ -4030,6 +4098,10 @@ msgstr "This icon will be shown on the system that is running the server"
 msgid "This is the latest version"
 msgstr "This is the latest version"
 
+#: src/features/settings/screens/AppPasswords.tsx
+msgid "This is the only time the full password is shown. Copy it into your reader app now — it cannot be viewed again."
+msgstr "This is the only time the full password is shown. Copy it into your reader app now — it cannot be viewed again."
+
 #: src/features/settings/Settings.constants.ts
 msgid "This mode is deprecated and will be removed in the future"
 msgstr "This mode is deprecated and will be removed in the future"
@@ -4121,6 +4193,10 @@ msgstr "Tracking"
 msgid "Tree Frog Green"
 msgstr "Tree Frog Green"
 
+#: src/features/settings/Settings.constants.ts
+msgid "Txolve"
+msgstr "Txolve"
+
 #: src/features/settings/screens/ServerSettings.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
 msgid "Type"
@@ -4133,6 +4209,10 @@ msgstr "UI Login"
 #: src/base/AppInitializer.ts
 msgid "Unable to determine authentication"
 msgstr "Unable to determine authentication"
+
+#: src/features/settings/screens/AppPasswords.tsx
+msgid "Unable to load app passwords"
+msgstr "Unable to load app passwords"
 
 #: src/base/AppInitializer.ts
 msgid "Unable to load client settings"
@@ -4463,6 +4543,10 @@ msgstr "You are about to remove \"{0}\" from your library"
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "You are about to remove \"{name}\" from the extension stores"
 msgstr "You are about to remove \"{name}\" from the extension stores"
+
+#: src/features/settings/screens/AppPasswords.tsx
+msgid "You are about to revoke \"{name}\". Reader apps using it will stop working."
+msgstr "You are about to revoke \"{name}\". Reader apps using it will stop working."
 
 #: src/features/backup/screens/Backup.tsx
 msgid "You can also drag and drop the backup file here to restore it"
