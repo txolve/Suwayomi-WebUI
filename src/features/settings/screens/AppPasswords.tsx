@@ -38,14 +38,14 @@ import { Notifications } from '@/base/notification/Notifications.ts';
 import { copyToClipboard, getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { defaultPromiseErrorHandler } from '@/lib/DefaultPromiseErrorHandler.ts';
 import { useAppTitle } from '@/features/navigation-bar/hooks/useAppTitle.ts';
-import { epochToDate } from '@/base/utils/DateHelper.ts';
+import { dateTimeFormatter, epochToDate } from '@/base/utils/DateHelper.ts';
 
 const formatTimestamp = (timestamp: string | null): string => {
     if (!timestamp) {
         return '';
     }
     const date = epochToDate(Number(timestamp));
-    return Number.isNaN(date.getTime()) ? '' : date.toLocaleString();
+    return date.isValid() ? dateTimeFormatter.format(date.toDate()) : '';
 };
 
 const CreateAppPasswordDialog = ({
