@@ -216,10 +216,13 @@ export class AuthManager {
 
     /**
      * Sets the server's auth mode (from the public aboutServer query).
-     * Used to decide whether an expired session should trigger an OIDC re-auth redirect.
+     * Used to decide whether an expired session should trigger an OIDC re-auth redirect,
+     * and by the login page to offer the SSO button; notifies so mounted screens
+     * re-render when the asynchronously-learned mode arrives.
      */
     static setAuthMode(authMode: string | null): void {
         AuthManager.authMode = authMode;
+        AuthManager.notify();
     }
 
     static getAuthMode(): string | null {

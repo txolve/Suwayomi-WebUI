@@ -42,6 +42,13 @@ export const LoginPage = ({ redirect = true }: { redirect?: boolean }) => {
     // In OIDC mode, SSO is the primary login path; the password form is a secondary
     // affordance ("Admin sign-in") kept behind an explicit toggle so it is not rendered
     // on the default login surface (see login-flow.md in the lab KB).
+    //
+    // authMode is learned asynchronously at app init (AppInitializer -> aboutServer);
+    // setAuthMode() notifies subscribers, and this component subscribes via
+    // useIsAuthenticated, so the page re-renders when it arrives. On first paint
+    // (authMode not yet known) the form stays visible: no empty-screen flash, and a
+    // non-OIDC visitor must never lose the password form. The transition to a known
+    // OIDC mode then collapses it.
     const isOidc = AuthManager.isOidcAuthMode();
     const [showPasswordForm, setShowPasswordForm] = useState(!isOidc);
 

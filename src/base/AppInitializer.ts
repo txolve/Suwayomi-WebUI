@@ -56,7 +56,11 @@ export class AppInitializer {
             errorMessage: msg`Unable to determine authentication`,
             required: true,
             setup: async () => {
-                const response = await requestManager.getAbout().response;
+                // aboutWebUI is @RequireAuth and is part of the same GET_ABOUT document as the
+                // public aboutServer field; for anonymous visitors (the login page!) the whole
+                // query fails under Apollo's default errorPolicy 'none', which would stall auth
+                // init and leave authMode unset. 'all' keeps the partial data (aboutServer).
+                const response = await requestManager.getAbout({ errorPolicy: 'all' }).response;
 
                 if (AuthManager.isAuthInitialized()) {
                     return;
