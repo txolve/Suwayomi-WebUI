@@ -5246,7 +5246,6 @@ export type GetAppPasswordsQuery = {
         revoked: boolean;
     }>;
 };
-
 export type CreateAppPasswordMutationVariables = Exact<{
     input: Types.CreateAppPasswordInput;
 }>;
@@ -5287,3 +5286,14 @@ export type RevokeAppPasswordMutation = {
         }>;
     };
 };
+
+export type GetServerAboutQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetServerAboutQuery = {
+    __typename: 'Query';
+    aboutServer: {
+        __typename: 'AboutServerPayload';
+        authMode: string;
+    };
+};
+

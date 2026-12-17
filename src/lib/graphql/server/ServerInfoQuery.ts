@@ -42,6 +42,22 @@ export const GET_ABOUT = gql`
     }
 `;
 
+/**
+ * Slim, fully-public variant of GET_ABOUT: aboutServer only, no @RequireAuth
+ * fields. Unlike GET_ABOUT it succeeds for anonymous visitors (the server
+ * returns GraphQL errors WITHOUT partial data when an authed field in the
+ * document is rejected, killing the whole combined query). Used at app init
+ * to learn authMode before any session exists - the login page needs it to
+ * decide whether to show the SSO button.
+ */
+export const GET_SERVER_ABOUT = gql`
+    query GET_SERVER_ABOUT {
+        aboutServer {
+            authMode
+        }
+    }
+`;
+
 export const CHECK_FOR_SERVER_UPDATES = gql`
     query CHECK_FOR_SERVER_UPDATES {
         checkForServerUpdates {

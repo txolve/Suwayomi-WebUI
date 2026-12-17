@@ -76,7 +76,12 @@ export abstract class BaseClient<Client, ClientConfig, Fetcher> {
             // OIDC mode: the tokens live in server-set cookies the client cannot refresh itself.
             // Instead, redirect through the server's OIDC login endpoint - with a live IdP session
             // this re-mints the cookies without user interaction and returns to the current route.
-            if (AuthManager.isOidcAuthMode()) {
+            //
+            // Only auto-redirect sessions that HAVE an access token (i.e. an expired session),
+            // never token-less anonymous visitors: an anonymous 401 (e.g. userSettings at init)
+            // is the normal state on the login page, and redirecting it would bounce every
+            // visitor straight to the IdP before they can choose SSO or admin sign-in.
+            if (AuthManager.isOidcAuthMode() && AuthManager.getAccessToken() !== null) {
                 throw AuthManager.redirectToOidcLogin();
             }
 

@@ -56,21 +56,27 @@ export class AppInitializer {
             errorMessage: msg`Unable to determine authentication`,
             required: true,
             setup: async () => {
-                // aboutWebUI is @RequireAuth and is part of the same GET_ABOUT document as the
-                // public aboutServer field; for anonymous visitors (the login page!) the whole
-                // query fails under Apollo's default errorPolicy 'none', which would stall auth
-                // init and leave authMode unset. 'all' keeps the partial data (aboutServer).
-                const response = await requestManager.getAbout({ errorPolicy: 'all' }).response;
-
-                if (AuthManager.isAuthInitialized()) {
-                    return;
-                }
+                // NOTE: GET_ABOUT combines the public aboutServer with @RequireAuth'd
+                // aboutWebUI - anonymous requests fail wholesale (the server returns
+                // GraphQL errors WITHOUT partial data), so it can NOT be used before a
+                // session exists. GET_SERVER_ABOUT queries only the public aboutServer
+                // field; it succeeds anonymously and is how the login page learns the
+                // auth mode (OIDC -> show the SSO button).
+                const response = await requestManager.getServerAbout().response;
 
                 assertIsDefined(response?.data);
 
                 // learn the server's auth mode (e.g. OIDC) so the token-refresh
-                // chokepoint knows whether to re-auth via the OIDC login endpoint
+                // chokepoint knows whether to re-auth via the OIDC login endpoint.
+                // MUST run before the isAuthInitialized early-return below:
+                // BaseClient.refreshAccessToken can set authInitialized mid-boot
+                // when a queued request hits an auth error, which previously
+                // skipped setAuthMode entirely and hid the SSO button.
                 AuthManager.setAuthMode(response.data.aboutServer.authMode ?? null);
+
+                if (AuthManager.isAuthInitialized()) {
+                    return;
+                }
 
                 AuthManager.setAuthRequired(false);
                 AuthManager.setAuthInitialized(true);

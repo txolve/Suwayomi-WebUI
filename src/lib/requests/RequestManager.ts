@@ -100,6 +100,8 @@ import type {
     GetMigratableSourcesQueryVariables,
     GetRestoreStatusQuery,
     GetRestoreStatusQueryVariables,
+    GetServerAboutQuery,
+    GetServerAboutQueryVariables,
     GetServerSettingsQuery,
     GetServerSettingsQueryVariables,
     GetSourceMangasFetchMutation,
@@ -254,6 +256,7 @@ import {
     CHECK_FOR_SERVER_UPDATES,
     CHECK_FOR_WEBUI_UPDATE,
     GET_ABOUT,
+    GET_SERVER_ABOUT,
     GET_WEBUI_UPDATE_STATUS,
 } from '@/lib/graphql/server/ServerInfoQuery.ts';
 import { GET_EXTENSION, GET_EXTENSIONS } from '@/lib/graphql/extension/ExtensionQuery.ts';
@@ -1517,6 +1520,17 @@ export class RequestManager {
         options?: QueryHookOptions<GetAboutQuery, GetAboutQueryVariables>,
     ): AbortableApolloUseQueryResponse<GetAboutQuery, GetAboutQueryVariables> {
         return this.doRequest(GQLMethod.USE_QUERY, GET_ABOUT, {}, options);
+    }
+
+    /**
+     * Fully-public companion to getAbout: aboutServer only, no @RequireAuth
+     * fields, so it succeeds for anonymous visitors. Used at init to learn
+     * authMode before any session exists (the login page's SSO button).
+     */
+    public getServerAbout(
+        options?: QueryOptions<GetServerAboutQueryVariables, GetServerAboutQuery>,
+    ): AbortabaleApolloQueryResponse<GetServerAboutQuery> {
+        return this.doRequest(GQLMethod.QUERY, GET_SERVER_ABOUT, {}, options);
     }
 
     public useCheckForServerUpdate(
