@@ -252,7 +252,11 @@ export class AuthManager {
         const loginUrl = requestManager.getValidUrlFor(`oidc/login?redirect=${encodeURIComponent(targetRoute)}`);
 
         // mark this location so a failing round trip doesn't send us straight back
-        window.history.replaceState(null, '', `${targetRoute}${targetRoute.includes('?') ? '&' : '?'}${AuthManager.REAUTH_MARKER}=1`);
+        window.history.replaceState(
+            null,
+            '',
+            `${targetRoute}${targetRoute.includes('?') ? '&' : '?'}${AuthManager.REAUTH_MARKER}=1`,
+        );
 
         window.location.assign(loginUrl);
         // never resolves - the browser navigates away

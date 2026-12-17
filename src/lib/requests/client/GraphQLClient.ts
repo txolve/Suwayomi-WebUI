@@ -279,7 +279,11 @@ export class GraphQLClient extends BaseClient<ApolloClient, ApolloClient.Options
     }
 
     protected override shouldQueueRequest(operationName: string | undefined): boolean {
-        const authOperations = ['GET_ABOUT', 'USER_LOGIN', 'REFRESH_ACCESS_TOKEN'];
+        // GET_SERVER_ABOUT joins GET_ABOUT here: it must bypass the request queue
+        // because AppInitializer runs it BEFORE auth init completes - queuing it
+        // deadlocks the splash screen ("Checking for authentication..." forever),
+        // since the queue is only flushed BY the successful completion of this query.
+        const authOperations = ['GET_ABOUT', 'GET_SERVER_ABOUT', 'USER_LOGIN', 'REFRESH_ACCESS_TOKEN'];
         if (authOperations.includes(operationName!)) {
             return false;
         }

@@ -244,10 +244,7 @@ const MainApp = () => {
                         <Route path={AppRoutes.settings.match} element={<Settings />}>
                             <Route index element={<SettingsIndex />} />
                             <Route path={AppRoutes.settings.children.categories.match} element={<CategorySettings />} />
-                            <Route
-                                path={AppRoutes.settings.children.appPasswords.match}
-                                element={<AppPasswords />}
-                            />
+                            <Route path={AppRoutes.settings.children.appPasswords.match} element={<AppPasswords />} />
                             <Route path={AppRoutes.settings.children.reader.match} element={<GlobalReaderSettings />} />
                             <Route path={AppRoutes.settings.children.library.match}>
                                 <Route index element={<LibrarySettings />} />

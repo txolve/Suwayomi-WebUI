@@ -163,7 +163,11 @@ export const LoginPage = ({ redirect = true }: { redirect?: boolean }) => {
                                     onChange={(e) => setPassword(e.target.value)}
                                 />
                             </Stack>
-                            <Button disabled={isLoading || (!username && !password)} variant="contained" onClick={doLogin}>
+                            <Button
+                                disabled={isLoading || (!username && !password)}
+                                variant="contained"
+                                onClick={doLogin}
+                            >
                                 {t`Log in`}
                             </Button>
                         </>

@@ -261,12 +261,7 @@ export function AppPasswords() {
                 ))}
             </List>
 
-            <StyledFab
-                variant="extended"
-                color="primary"
-                sx={{ gap: 1 }}
-                onClick={() => setIsCreateDialogOpen(true)}
-            >
+            <StyledFab variant="extended" color="primary" sx={{ gap: 1 }} onClick={() => setIsCreateDialogOpen(true)}>
                 <AddIcon />
                 {t`Create`}
             </StyledFab>
