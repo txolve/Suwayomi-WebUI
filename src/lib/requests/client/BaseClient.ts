@@ -77,11 +77,14 @@ export abstract class BaseClient<Client, ClientConfig, Fetcher> {
             // Instead, redirect through the server's OIDC login endpoint - with a live IdP session
             // this re-mints the cookies without user interaction and returns to the current route.
             //
-            // Only auto-redirect sessions that HAVE an access token (i.e. an expired session),
-            // never token-less anonymous visitors: an anonymous 401 (e.g. userSettings at init)
-            // is the normal state on the login page, and redirecting it would bounce every
-            // visitor straight to the IdP before they can choose SSO or admin sign-in.
-            if (AuthManager.isOidcAuthMode() && AuthManager.getAccessToken() !== null) {
+            // authRequired (established at init) is the discriminator: it is TRUE only for
+            // anonymous/logged-out visitors (login page - do NOT redirect, they need to choose
+            // SSO vs admin sign-in) and FALSE for a session that exists but whose client-side
+            // tokens are gone - i.e. an expired OIDC session, exactly what re-auth is for.
+            // A client access token is NOT a usable signal: OIDC sessions authenticate via
+            // cookies and hold no client-side access token, so gating on it would silently
+            // disable the shipped expiry re-auth for every OIDC user.
+            if (AuthManager.isOidcAuthMode() && AuthManager.isAuthRequired() === false) {
                 throw AuthManager.redirectToOidcLogin();
             }
 

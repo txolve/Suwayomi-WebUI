@@ -56,26 +56,43 @@ export class AppInitializer {
             errorMessage: msg`Unable to determine authentication`,
             required: true,
             setup: async () => {
-                // NOTE: GET_ABOUT combines the public aboutServer with @RequireAuth'd
-                // aboutWebUI - anonymous requests fail wholesale (the server returns
-                // GraphQL errors WITHOUT partial data), so it can NOT be used before a
-                // session exists. GET_SERVER_ABOUT queries only the public aboutServer
-                // field; it succeeds anonymously and is how the login page learns the
-                // auth mode (OIDC -> show the SSO button).
-                const response = await requestManager.getServerAbout().response;
+                // (1) Public query - always succeeds, even anonymous. Learns authMode
+                // early so the login page can offer the SSO button and the refresh
+                // chokepoint knows the re-auth strategy. Runs unconditionally: the
+                // retry path below must also keep authMode fresh.
+                const serverAbout = await requestManager.getServerAbout().response;
+                assertIsDefined(serverAbout?.data);
+                AuthManager.setAuthMode(serverAbout.data.aboutServer.authMode ?? null);
 
-                assertIsDefined(response?.data);
+                // (2) Session oracle: the combined GET_ABOUT carries @RequireAuth'd
+                // aboutWebUI, so it succeeds ONLY with a valid session (cookie or
+                // token) and fails wholesale for anonymous visitors (this server
+                // returns GraphQL errors WITHOUT partial data). authMode alone can't
+                // distinguish an anonymous OIDC visitor from a cookie-authenticated
+                // OIDC user - the query result can.
+                let isSessionValid = false;
+                try {
+                    const about = await requestManager.getAbout().response;
+                    isSessionValid = !!about.data;
+                } catch (_) {
+                    isSessionValid = false;
+                }
 
-                // learn the server's auth mode (e.g. OIDC) so the token-refresh
-                // chokepoint knows whether to re-auth via the OIDC login endpoint.
-                // MUST run before the isAuthInitialized early-return below:
-                // BaseClient.refreshAccessToken can set authInitialized mid-boot
-                // when a queued request hits an auth error, which previously
-                // skipped setAuthMode entirely and hid the SSO button.
-                AuthManager.setAuthMode(response.data.aboutServer.authMode ?? null);
-
-                if (AuthManager.isAuthInitialized()) {
-                    return;
+                if (!isSessionValid) {
+                    // Anonymous (or server-side-expired session): publish the session
+                    // flags so InitializeGuard renders the login page (it keys on
+                    // authRequired + absence of tokens), then FAIL this action on
+                    // purpose so it keeps retrying in the background and the later
+                    // init groups (server/user settings - all @RequireAuth) never
+                    // run while logged out; they would 401 and retry forever.
+                    // This mirrors upstream, where init accidentally stayed pending
+                    // for anonymous users - except here the flags are deliberate.
+                    // Completes on a later retry once a session exists: password
+                    // login sets tokens and flushes queues, SSO does a full reload.
+                    AuthManager.setAuthRequired(true);
+                    AuthManager.setAuthInitialized(true);
+                    requestManager.processQueues();
+                    throw new Error('Not authenticated');
                 }
 
                 AuthManager.setAuthRequired(false);
