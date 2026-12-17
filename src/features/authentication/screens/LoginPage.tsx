@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react';
 import TextField from '@mui/material/TextField';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import Link from '@mui/material/Link';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useTheme } from '@mui/material/styles';
 import { StringParam, useQueryParam } from 'use-query-params';
@@ -37,6 +38,26 @@ export const LoginPage = ({ redirect = true }: { redirect?: boolean }) => {
 
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
+
+    // In OIDC mode, SSO is the primary login path; the password form is a secondary
+    // affordance ("Admin sign-in") kept behind an explicit toggle so it is not rendered
+    // on the default login surface (see login-flow.md in the lab KB).
+    const isOidc = AuthManager.isOidcAuthMode();
+    const [showPasswordForm, setShowPasswordForm] = useState(!isOidc);
+
+    // AuthManager.authMode is learned asynchronously at app init (AppInitializer ->
+    // aboutServer). Once it arrives in OIDC mode, collapse the form unless the user
+    // has already opted into it.
+    useEffect(() => {
+        if (AuthManager.isOidcAuthMode()) {
+            setShowPasswordForm(false);
+        }
+    }, [AuthManager.getAuthMode()]);
+
+    const doSsoLogin = () => {
+        const params = redirectTarget ? `?redirect=${encodeURIComponent(redirectTarget)}` : '';
+        window.location.assign(requestManager.getValidUrlFor(`oidc/login${params}`));
+    };
 
     const doLogin = async () => {
         try {
@@ -109,28 +130,48 @@ export const LoginPage = ({ redirect = true }: { redirect?: boolean }) => {
                 }}
             >
                 <Stack sx={{ maxWidth: 300, gap: 2 }}>
-                    <Stack>
-                        <TextField
-                            autoFocus
-                            margin="dense"
-                            id="username"
-                            name="username"
-                            label={t`Username`}
-                            type="text"
-                            fullWidth
-                            variant="standard"
-                            onChange={(e) => setUsername(e.target.value)}
-                        />
-                        <PasswordTextField
-                            margin="dense"
-                            fullWidth
-                            variant="standard"
-                            onChange={(e) => setPassword(e.target.value)}
-                        />
-                    </Stack>
-                    <Button disabled={isLoading || (!username && !password)} variant="contained" onClick={doLogin}>
-                        {t`Log in`}
-                    </Button>
+                    {isOidc && (
+                        <Button fullWidth variant="contained" onClick={doSsoLogin}>
+                            {t`Log in with SSO`}
+                        </Button>
+                    )}
+                    {(!isOidc || showPasswordForm) && (
+                        <>
+                            <Stack>
+                                <TextField
+                                    autoFocus
+                                    margin="dense"
+                                    id="username"
+                                    name="username"
+                                    label={t`Username`}
+                                    type="text"
+                                    fullWidth
+                                    variant="standard"
+                                    onChange={(e) => setUsername(e.target.value)}
+                                />
+                                <PasswordTextField
+                                    margin="dense"
+                                    fullWidth
+                                    variant="standard"
+                                    onChange={(e) => setPassword(e.target.value)}
+                                />
+                            </Stack>
+                            <Button disabled={isLoading || (!username && !password)} variant="contained" onClick={doLogin}>
+                                {t`Log in`}
+                            </Button>
+                        </>
+                    )}
+                    {isOidc && !showPasswordForm && (
+                        <Link
+                            component="button"
+                            type="button"
+                            variant="body2"
+                            onClick={() => setShowPasswordForm(true)}
+                            sx={{ alignSelf: 'center' }}
+                        >
+                            {t`Admin sign-in`}
+                        </Link>
+                    )}
                     <Stack sx={{ position: 'absolute', left: 0, bottom: 0 }}>
                         <ServerAddressSetting />
                     </Stack>

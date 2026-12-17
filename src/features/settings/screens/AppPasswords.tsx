@@ -122,7 +122,7 @@ const ShowTokenDialog = ({
                             variant="outlined"
                             size="small"
                             value={token}
-                            InputProps={{ readOnly: true }}
+                            slotProps={{ input: { readOnly: true } }}
                         />
                         <ClipBoardGuard>
                             <IconButton

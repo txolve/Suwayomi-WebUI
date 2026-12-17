@@ -452,6 +452,10 @@ msgstr "Add tracking"
 msgid "Added manga to library!"
 msgstr "Added manga to library!"
 
+#: src/features/authentication/screens/LoginPage.tsx
+msgid "Admin sign-in"
+msgstr "Admin sign-in"
+
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Advanced"
 msgstr "Advanced"
@@ -2541,6 +2545,10 @@ msgstr "Log in"
 #: src/features/tracker/components/cards/SettingsTrackerCard.tsx
 msgid "Log in to {0}"
 msgstr "Log in to {0}"
+
+#: src/features/authentication/screens/LoginPage.tsx
+msgid "Log in with SSO"
+msgstr "Log in with SSO"
 
 #: src/base/components/modals/LoginDialog.tsx
 msgid "Log out"
